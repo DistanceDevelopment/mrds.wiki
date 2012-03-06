@@ -18,6 +18,6 @@
 
 * Indentation: Indentations should be 2 character spaces (not tabs!). 
 
-* Spacing around symbols: Single spaces should be left either side of symbols such as assignment arrows.
+* Spacing around symbols: Single spaces should be left either side of assignment arrows, equal signs and double equal signs.
 
 * For loops: Use the format ``for( i in seq(along=...)))`` rather than ``for( i in 1:length(...))``, as this guards against two executions of the loop in the case that the variable has length 0.   
