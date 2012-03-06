@@ -20,4 +20,4 @@
 
 * Spacing around symbols: Single spaces should be left either side of symbols such as assignment arrows.
 
-* For loops: Use the format ``for( i in seq(along=...)))`` rather than ``for( i in 1:length(...))``, as this guards against an execution of the loop in the case that the variable has length 0.   
+* For loops: Use the format ``for( i in seq(along=...)))`` rather than ``for( i in 1:length(...))``, as this guards against two executions of the loop in the case that the variable has length 0.   
