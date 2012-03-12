@@ -11,6 +11,7 @@
 
 * Function assignment: Use assignment arrows (``<-``) rather than equals (``=``) signs for both global and local functions
 
+* Functions should use ``return()`` if they return a result, not rely on R returning the last calculation.
 
 ### Formatting
 
