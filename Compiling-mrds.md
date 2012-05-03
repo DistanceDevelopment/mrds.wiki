@@ -1,8 +1,4 @@
-    Hi Dave,
-
-    I wonder if you could add, to the github mrds wiki, some instructions for building mrds from source, including tools needed?
-
-All you need is:
+Instructions (from Jeff) for compiling mrds:
 
 1) if Windows install rtools from the CRAN site and let it add the rtools directory to your path; not needed for Mac
 2) install devtools package in R
