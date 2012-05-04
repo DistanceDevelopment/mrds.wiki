@@ -21,3 +21,7 @@ mrds
     library(devtools)
     load_all("mrds")
     install()
+
+Note:
+Doing check() as part of the devtools process will run the tests as well as the routine R ones. 
+
