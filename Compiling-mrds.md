@@ -1,11 +1,8 @@
 Instructions (from Jeff) for compiling mrds:
  
-1. if Windows install rtools from the CRAN site and let it add the rtools directory to your path; not needed for Mac.
-2. install devtools package in R
-3. Follow instructions with devtools to create a file .Rpackages in your Documents directory.  I've attached mine. You'll want to change directory from what mine is.
-
-Jeff's .Rpackages:
-
+1. If using Windows, install [rtools from the CRAN site](http://cran.r-project.org/bin/windows/Rtools/) and let it add the `rtools` directory to your path (this is not necessary for Mac).
+2. Install [`devtools`](https://github.com/hadley/devtools) package in R.
+3. Follow instructions with `devtools` to create a file `.Rpackages` in your Documents directory.  I've attached mine. You'll want to change directory from what mine is. Jeff's `.Rpackages`:
 ```
 list(
     default = function(x) {
@@ -13,7 +10,6 @@ list(
     }
 )
 ```
-
 4. If you use the above then, set up mrds source directory in a directory called mrds. So it will look like
 ```
 mrds
