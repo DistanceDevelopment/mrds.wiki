@@ -6,3 +6,4 @@ Feel free to add any useful information with regards to programming and use of m
 Some pages:
  * Instructions for [compiling/installing mrds on Windows](Compiling-mrds) (from source/github).
  * For developers: [some coding conventions](Coding-Conventions).
+ * For developers: [how to write tests](Testing).
