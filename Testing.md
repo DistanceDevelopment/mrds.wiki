@@ -47,20 +47,83 @@ expect_that(result$Nhat, equals(1,tolerance=1e-6))
 Error: result$Nhat not equal to 1
 Mean relative difference: 230.347
 ```
+There are other expectations one can have `?expect_that` and the above guide from Hadley give some ideas of the options available. `equals` doesn't test for absolute equality (hence the `tolerance` option).
 
-There are two additional tools that can be used to add structure to the tests. The first is `test_that`
+There are two additional tools that can be used to add structure to the tests. The first is `test_that`, we can use `test_that` to group `expect_that`s together:
+```{r}
+test_that("golf tee data gives the same results as Distance",{
+  # test that the abundance is the same as distance
+  expect_that(result$Nhat, equals(231.347,tolerance=1e-6))
+  # test that the log-likelihood is the same
+  expect_that(result$lnl, equals(-215.1466,tolerance=1e-6))
+})
+```
 
-
-context("easy tests: golf tees")
-# taken from Laura Marshall's RUnit tests
+Finally, one can set a `context`, for a group of `test_that`s
+``` {r}
+context("easy tests!")
 
 test_that("golf tee data gives the same results as Distance",{
+  # test that the abundance is the same as distance
+  expect_that(result$Nhat, equals(231.347,tolerance=1e-6))
+  # test that the log-likelihood is the same
+  expect_that(result$lnl, equals(-215.1466,tolerance=1e-6))
+})
 
-
-  #CDS
-
-
-...
-}
+test_that("golf tee data - these will fail!",{
+  # test that the abundance is the same as distance
+  expect_that(result$Nhat, equals(2,tolerance=1e-6))
+  # test that the log-likelihood is the same
+  expect_that(result$lnl, equals(-1e20,tolerance=1e-6))
+})
 ```
-This can be used as a very simple template. First loading the libraries that we require, we then declare a new context for the test
+running the above will give the following result:
+```
+Error: Test failure in 'golf tee data - these will fail!'
+* result$Nhat not equal to 2
+Mean relative difference: 114.6735
+* result$lnl not equal to -1e+20
+Mean relative difference: 1
+```
+We can also save these tests into a file and run them using `test_file`, which might look like this:
+```{r}
+library(mrds)
+library(testthat)
+
+data(book.tee.data)
+egdata<-book.tee.data$book.tee.dataframe
+
+result<-ddf(dsmodel = ~cds(key = "hn"),
+                data = egdata, method = "ds", meta.data = list(width = 4))
+
+context("easy tests!")
+
+test_that("golf tee data gives the same results as Distance",{
+  # test that the abundance is the same as distance
+  expect_that(result$Nhat, equals(231.347,tolerance=1e-6))
+  # test that the log-likelihood is the same
+  expect_that(result$lnl, equals(-215.1466,tolerance=1e-6))
+})
+
+test_that("golf tee data - these will fail!",{
+  # test that the abundance is the same as distance
+  expect_that(result$Nhat, equals(2,tolerance=1e-6))
+  # test that the log-likelihood is the same
+  expect_that(result$lnl, equals(-1e20,tolerance=1e-6))
+})
+```
+the results of running the test would be:
+```
+easy tests! : ..12
+
+
+1. Failure: golf tee data - these will fail! -----------------------------------
+result$Nhat not equal to 2
+Mean relative difference: 114.6735
+
+2. Failure: golf tee data - these will fail! -----------------------------------
+result$lnl not equal to -1e+20
+Mean relative difference: 1
+```
+As we can see, if the test runs then a `.` is printed to the screen. Otherwise, if the test fails, a number is printed and at the end the numbered errors are printed.
+
