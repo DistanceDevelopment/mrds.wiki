@@ -1,9 +1,16 @@
-Welcome to the mrds wiki!
+# Welcome to the `mrds` wiki!
 
-Feel free to add any useful information with regards to programming and use of mrds.  For issues/problems use the Issues tab.
+Feel free to add any useful information with regards to programming and use of mrds.  For issues/bugs use the Issues tab.
 
 
-Some pages:
+## Useful pages for users:
+ * Getting the [latest version of `mrds`](wiki/LatestVersion), using githib.
  * Instructions for [compiling/installing mrds on Windows](wiki/Compiling-mrds) (from source/github).
- * For developers: [some coding conventions](wiki/Coding-Conventions).
- * For developers: [how to write tests](wiki/Testing).
+
+
+## Useful pages for developers:
+ * [some coding conventions](wiki/Coding-Conventions).
+ * [how to write tests](wiki/Testing).
+
+
+
