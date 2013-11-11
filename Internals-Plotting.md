@@ -3,7 +3,18 @@
 
 This document illustrates how plotting is performed in `mrds`. Simply plotting a detection function is relatively straight forward, however when adding covariates and double observer components, this can get complicated.
 
-It's assumed you have some familiarity with `mrds` and a lot of familiarity with R.
+It's assumed you have some familiarity with `mrds` and a lot of familiarity with R. This is not supposed to be a replacement for the `mrds` documentation, but rather further explanation for those hacking on `mrds`. 
+
+The main point covered here at the moment is how the detection function is evaluated for the plots (i.e. the lines), not any of the other content in the plot.
+
+## Terms of reference
+
+The following will be used below:
+
+ * `detfct` -- refers to the function which will compute the detection function.
+ * `left` -- the left truncation point for the data (often 0).
+ * `width` -- the right truncation point for the data.
+
 
 ## `plot.ds`
 
@@ -23,8 +34,22 @@ When covariates are present, the detection function is evaluated at a series of 
     
 
 
-## `plot.io`
+## `average.line`, `average.line.cond`, `plot_cond`, `plot_uncond`
 
+All of `plot.io`, `plot.io.fi`, `plot.rem`, `plot.rem.fi`, `plot.trial` and `plot.trial.fi` call `plot_cond` when making plots of the conditional detection function, which in turn calls `average.line.cond`. They also each call `plot_uncond` for plots of the unconditional detection function, this in turn calls `average.line`.
+
+*Note that for gamma models (and presumably other models where `g(x)=1` where `x` is not zero), one must set the distance in the predictions in `average.line` to be the apex rather than zero (since this is where detection is assumed to be certain).*
+
+
+### `average.line.cond`
+
+Calculates the *conditional* detection function lines.
+
+Calls `predict` per distance (over a grid of distances, as above), then calls mean() on the result per distance. This means that for each distance, the detection function is evaluated at all observed covariate combinations. **For `io`, `trial` and `rem` methods, the predictions use the `$mr` part of the model**. It produces a detection function line for each observer for `io`, `io.fi`, `rem` and `rem.fi` methods, but only for the first observer for the `trial` and `trial.fi` methods.
+
+### `average.line` 
+
+Calculates the *unconditional* detection function lines.
 
 
 
