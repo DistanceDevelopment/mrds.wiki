@@ -51,6 +51,6 @@ Calls `predict` per distance (over a grid of distances, as above), then calls me
 
 Calculates the *unconditional* detection function lines.
 
-
+As with `average.line.cond`, predictions are made over a grid of distances for each covariate combinations. However, for the unconditional plots, the averages are weighted.
 
 
