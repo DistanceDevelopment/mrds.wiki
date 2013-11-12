@@ -53,4 +53,30 @@ Calculates the *unconditional* detection function lines.
 
 As with `average.line.cond`, predictions are made over a grid of distances for each covariate combinations. However, for the unconditional plots, the averages are weighted.
 
++------------+-----------------+------------+----------+
+| Method     | `g0` prediction | `prob.det` | `deltax` |
++============+=================+============+==========+
+| `io`       | `model$mr`      |   fitted   | `deltax` | 
++------------+-----------------+------------+----------+
+| `io.fi`    | `model`         |  `newdat`  |    1     | 
++------------+-----------------+------------+----------+
+| `rem`      | `model$mr`      |   fitted   | `deltax` | 
++------------+-----------------+------------+----------+
+| `rem.fi`   | `model`         |  `newdat`  |    1     | 
++------------+-----------------+------------+----------+
+| `trial`    | `model$mr$mr`   |   fitted   | `deltax` | 
++------------+-----------------+------------+----------+
+| `trial.fi` | `model`         |  `newdat`  |    1     | 
++------------+-----------------+------------+----------+
+
+
+Depending on observer, computes average values based on observed covariates for a given distance:
+
+ * `obs==1`: `sum(p1*deltax/prob.det)/sum(1/prob.det)`
+ * `obs==2`: `sum(p2*deltax/prob.det)/sum(1/prob.det)`
+ * `obs==3`: `sum(g0*detfct.pooled.values/prob.det)/sum(1/prob.det)`
+ * otherwise: `sum(p1*p2*deltax/prob.det)/sum(1/prob.det)`
+
+
+
 
