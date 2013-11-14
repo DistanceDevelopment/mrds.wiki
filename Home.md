@@ -9,7 +9,7 @@ Feel free to add any useful information with regards to programming and use of m
 
 
 ## Useful pages for developers:
- * [Plotting in mrds](wiki/Internals-Plotting) -- how are plots created in `mrds`.
+ * [Plotting in mrds](http://distancedevelopment.github.io/mrds/Plotting) -- how are plots created in `mrds`.
  * [Coding conventions](wiki/Coding-Conventions) -- if you want to contribute code, please read this first.
  * [How to write tests](wiki/Testing).
 
