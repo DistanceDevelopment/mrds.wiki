@@ -12,7 +12,7 @@ then install `mrds` from github:
 
 ```
 library(devtools)
-install_github("mrds","jlaake",subdir="mrds")
+install_github("mrds","DistanceDevelopment",subdir="mrds")
 ```
 
 Then you have a shiny new version of `mrds` on your computer.
